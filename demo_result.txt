@@ -1,0 +1,98 @@
+========================================================================
+  DYNAMIC PROBLEM ANALYSIS COMPARISON
+  Same vitals → different diagnoses based on medical history
+========================================================================
+
+────────────────────────────────────────────────────────────────────────
+  📊 Scenario A: Mildly Elevated HR + Borderline BP
+     HR=110 bpm | SpO2=96% | Temp=37.0°C | Age=65 | BP=135 mmHg
+────────────────────────────────────────────────────────────────────────
+
+  🟢 Patient with NO history
+     Health Score : 36/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 72.0%)
+     Top Risks    : stress: 72.0% | cardiac_issue: 27.0% | hypertension: 1.0%
+
+  ❤️  Patient WITH Cardiac History
+     Health Score : 36/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 72.0%)
+     Top Risks    : stress: 72.0% | cardiac_issue: 27.0% | hypertension: 1.0%
+
+  🫁 Patient WITH Respiratory History
+     Health Score : 36/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 72.0%)
+     Top Risks    : stress: 72.0% | cardiac_issue: 27.0% | hypertension: 1.0%
+
+  🛡️  Patient WITH Immune History
+     Health Score : 36/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 72.0%)
+     Top Risks    : stress: 72.0% | cardiac_issue: 27.0% | hypertension: 1.0%
+
+────────────────────────────────────────────────────────────────────────
+  📊 Scenario B: Low SpO2 + Normal HR
+     HR=78 bpm | SpO2=93% | Temp=36.8°C | Age=50 | BP=118 mmHg
+────────────────────────────────────────────────────────────────────────
+
+  🟢 Patient with NO history
+     Health Score : 75/100
+     Condition    : Normal
+     Diagnosis    : Status: normal (Confidence: 75.0%)
+     Top Risks    : normal: 75.0% | cardiac_issue: 13.0% | hypothermia: 10.0%
+
+  ❤️  Patient WITH Cardiac History
+     Health Score : 75/100
+     Condition    : Normal
+     Diagnosis    : Status: normal (Confidence: 75.0%)
+     Top Risks    : normal: 75.0% | cardiac_issue: 13.0% | hypothermia: 10.0%
+
+  🫁 Patient WITH Respiratory History
+     Health Score : 75/100
+     Condition    : Normal
+     Diagnosis    : ALERT: Respiratory Instability for History Patient
+     Top Risks    : normal: 75.0% | cardiac_issue: 13.0% | hypothermia: 10.0%
+
+  🛡️  Patient WITH Immune History
+     Health Score : 75/100
+     Condition    : Normal
+     Diagnosis    : Status: normal (Confidence: 75.0%)
+     Top Risks    : normal: 75.0% | cardiac_issue: 13.0% | hypothermia: 10.0%
+
+────────────────────────────────────────────────────────────────────────
+  📊 Scenario C: High Temp + Slightly Elevated HR
+     HR=100 bpm | SpO2=97% | Temp=38.2°C | Age=40 | BP=125 mmHg
+────────────────────────────────────────────────────────────────────────
+
+  🟢 Patient with NO history
+     Health Score : 28/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 58.0%)
+     Top Risks    : stress: 58.0% | cardiac_issue: 19.0% | infection: 10.0%
+
+  ❤️  Patient WITH Cardiac History
+     Health Score : 28/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 58.0%)
+     Top Risks    : stress: 58.0% | cardiac_issue: 19.0% | infection: 10.0%
+
+  🫁 Patient WITH Respiratory History
+     Health Score : 28/100
+     Condition    : Elevated Stress
+     Diagnosis    : Status: stress (Confidence: 58.0%)
+     Top Risks    : stress: 58.0% | cardiac_issue: 19.0% | infection: 10.0%
+
+  🛡️  Patient WITH Immune History
+     Health Score : 28/100
+     Condition    : Elevated Stress
+     Diagnosis    : ALERT: Possible Infection (Immune History)
+     Top Risks    : stress: 58.0% | cardiac_issue: 19.0% | infection: 10.0%
+
+========================================================================
+  KEY TAKEAWAY: The ML model produces identical probability maps,
+  but the predict_issue() function applies STRICTER THRESHOLDS
+  when medical history flags are active, triggering ALERTS earlier
+  than for a patient with no history.
+========================================================================

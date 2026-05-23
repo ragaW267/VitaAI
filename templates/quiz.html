@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Profile | DocBot Health Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-body">
+    <div class="dashboard-bg">
+        <div class="bg-gradient"></div>
+        <div class="orb orb-dash-4"></div>
+        <div class="orb orb-dash-1"></div>
+    </div>
+    <div class="auth-container quiz-container">
+        <div class="auth-card quiz-card glass-card">
+            <div class="auth-logo">
+                <h1 class="auth-title">Health Profile Quiz</h1>
+                <p class="auth-subtitle">Help us personalize your health monitoring</p>
+            </div>
+            <form method="POST" action="{{ url_for('health_quiz') }}">
+                <div class="quiz-section">
+                    <h2 class="quiz-section-title">Medical History</h2>
+                    <div class="quiz-question">
+                        <p class="question-text">Do you have a history of <strong>cardiac conditions</strong>?</p>
+                        <p class="question-hint">Heart attack, arrhythmia, valve disease, heart failure, etc.</p>
+                        <div class="toggle-group">
+                            <div class="toggle-option">
+                                <input type="radio" id="cardiac_yes" name="cardiac" value="yes">
+                                <label for="cardiac_yes" class="toggle-label danger">Yes</label>
+                            </div>
+                            <div class="toggle-option">
+                                <input type="radio" id="cardiac_no" name="cardiac" value="no" checked>
+                                <label for="cardiac_no" class="toggle-label safe">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-question">
+                        <p class="question-text">Do you have a history of <strong>respiratory issues</strong>?</p>
+                        <p class="question-hint">Asthma, COPD, bronchitis, sleep apnea, etc.</p>
+                        <div class="toggle-group">
+                            <div class="toggle-option">
+                                <input type="radio" id="resp_yes" name="respiratory" value="yes">
+                                <label for="resp_yes" class="toggle-label danger">Yes</label>
+                            </div>
+                            <div class="toggle-option">
+                                <input type="radio" id="resp_no" name="respiratory" value="no" checked>
+                                <label for="resp_no" class="toggle-label safe">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-question">
+                        <p class="question-text">Do you have a history of <strong>immune system disorders</strong>?</p>
+                        <p class="question-hint">Autoimmune diseases, frequent infections, immunodeficiency, etc.</p>
+                        <div class="toggle-group">
+                            <div class="toggle-option">
+                                <input type="radio" id="im_yes" name="immune" value="yes">
+                                <label for="im_yes" class="toggle-label danger">Yes</label>
+                            </div>
+                            <div class="toggle-option">
+                                <input type="radio" id="im_no" name="immune" value="no" checked>
+                                <label for="im_no" class="toggle-label safe">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-question">
+                        <p class="question-text">Do you have a history of <strong>diabetes</strong>?</p>
+                        <p class="question-hint">Type 1, Type 2, or gestational diabetes.</p>
+                        <div class="toggle-group">
+                            <div class="toggle-option">
+                                <input type="radio" id="dia_yes" name="diabetes" value="yes">
+                                <label for="dia_yes" class="toggle-label danger">Yes</label>
+                            </div>
+                            <div class="toggle-option">
+                                <input type="radio" id="dia_no" name="diabetes" value="no" checked>
+                                <label for="dia_no" class="toggle-label safe">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-section">
+                    <h2 class="quiz-section-title">Lifestyle</h2>
+                    <div class="quiz-question">
+                        <p class="question-text">Do you currently <strong>smoke</strong>?</p>
+                        <div class="toggle-group">
+                            <div class="toggle-option">
+                                <input type="radio" id="smoke_yes" name="smoking" value="yes">
+                                <label for="smoke_yes" class="toggle-label danger">Yes</label>
+                            </div>
+                            <div class="toggle-option">
+                                <input type="radio" id="smoke_no" name="smoking" value="no" checked>
+                                <label for="smoke_no" class="toggle-label safe">No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-question">
+                        <p class="question-text">How often do you <strong>exercise</strong>?</p>
+                        <div class="select-group">
+                            <div class="select-option">
+                                <input type="radio" id="ex_sed" name="exercise" value="sedentary">
+                                <label for="ex_sed" class="select-label">Sedentary</label>
+                            </div>
+                            <div class="select-option">
+                                <input type="radio" id="ex_1" name="exercise" value="1-2">
+                                <label for="ex_1" class="select-label">1-2× / week</label>
+                            </div>
+                            <div class="select-option">
+                                <input type="radio" id="ex_3" name="exercise" value="3-4" checked>
+                                <label for="ex_3" class="select-label">3-4× / week</label>
+                            </div>
+                            <div class="select-option">
+                                <input type="radio" id="ex_5" name="exercise" value="5+">
+                                <label for="ex_5" class="select-label">5+ / week</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-glow">Save & Continue to Dashboard</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
